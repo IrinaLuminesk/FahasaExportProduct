@@ -1,10 +1,21 @@
 {
-  "name": "Hello Extensions of the world!",
-  "description": "Base Level Extension",
-  "version": "1.0",
-  "manifest_version": 3,
-  "action": {
-    "default_popup": "hello.html",
-    "default_icon": "assets/image.png"
-  }
+    "name": "Fahasa Product Exporter",
+    "description": "Extension to export all the product in the Fahasa cart into a csv file",
+    "version": "1.0",
+    "manifest_version": 3,
+    "action": {
+        "default_popup": "popup/hello.html",
+        "default_icon": "assets/image.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.fahasa.com/**"
+            ],
+            "js": [
+                "scripts/content.js"
+            ]
+        }
+    ],
+    "permissions": ["scripting", "tabs", "activeTab"]
 }
